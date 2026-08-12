@@ -1,4 +1,3 @@
-import cv2
 import numpy as np
 import streamlit as st
 from tensorflow.keras.applications.mobilenet_v2 import (
@@ -19,7 +18,7 @@ def load_model():
 def preprocess_image(image):
     image = image.convert("RGB")  
     img = np.array(image) #turns image into a np array
-    img = cv2.resize(img, (224, 224)) #changes the size
+    img = image.resize(img, (224, 224)) #changes the size
     img = preprocess_input(img) #addtional preprocessing to make it ready for model
 
    
