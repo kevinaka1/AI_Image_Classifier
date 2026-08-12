@@ -18,7 +18,7 @@ def load_model():
 def preprocess_image(image):
     image = image.convert("RGB")  
     img = np.array(image) #turns image into a np array
-    img = image.resize(img, (224, 224)) #changes the size
+    img = image.resize((224, 224), Image.Resampling.BILINEAR) #changes the size
     img = preprocess_input(img) #addtional preprocessing to make it ready for model
 
    
